@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Bag — Plaque NFC carrée points de vente</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  /* Plaque carrée 100 × 100 mm + 3 mm de fond perdu = 106 × 106 mm.
+     Tous les effets sont "imprimables" : pas d'ombres floues ni de modes de fusion. */
+  @page{size:106mm 106mm;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',sans-serif;background:#d9d9d9;color:#111;display:flex;flex-direction:column;align-items:center;gap:22px;padding:28px 16px}
+
+  .tools{background:#fff;border-radius:12px;padding:14px 18px;max-width:760px;width:100%;box-shadow:0 4px 14px rgba(0,0,0,.08);font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tools b{flex:1;min-width:200px}
+  .tools button{padding:8px 14px;border-radius:8px;border:0;background:#000;color:#fff;font:inherit;cursor:pointer}
+  .tools p{width:100%;color:#666;font-size:.78rem;line-height:1.5}
+
+  .sheet{width:106mm;height:106mm;position:relative;zoom:1.9;box-shadow:0 8mm 16mm rgba(0,0,0,.25)}
+  .plaque{position:absolute;inset:0;overflow:hidden;background:#050505;color:#fff}
+  .plaque::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#1c1c1c 0%,#080808 55%,#000 100%)}
+  .rings{position:absolute;left:50%;top:58mm;width:170mm;height:170mm;transform:translate(-50%,-50%)}
+  .plaque > *:not(.rings){position:absolute}
+
+  .nfc{right:9mm;top:9mm;width:6mm;height:6mm}
+  .nfc path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+
+  .logo{left:0;right:0;top:10.5mm;text-align:center}
+  .logo img{width:30mm}
+  .slogan{left:0;right:0;top:29.5mm;text-align:center;font-size:2mm;letter-spacing:.34em;padding-left:.34em;font-weight:600}
+
+  .qrbox{left:50%;top:36mm;width:44mm;transform:translateX(-50%);padding:2.4mm;background:#fff;border-radius:4mm}
+  .qr{width:100%;display:block}
+
+  .cta{left:0;right:0;top:84mm;display:flex;justify-content:center;align-items:center;gap:1.8mm;font-size:2.3mm;font-weight:700;letter-spacing:.2em;padding-left:.2em}
+  .cta svg{width:3.6mm;height:3.6mm}
+  .cta path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+
+  .icons{left:0;right:0;top:89.6mm;display:flex;justify-content:center;gap:3.2mm}
+  .icons i{width:6.6mm;height:6.6mm;border-radius:50%;border:.3mm solid rgba(255,255,255,.85);display:grid;place-items:center}
+  .icons svg{width:3.3mm;height:3.3mm;fill:#fff}
+
+  @media print{
+    body{background:none;padding:0;display:block}
+    .tools{display:none}
+    .sheet{zoom:1;box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media (max-width:640px){.sheet{zoom:.85}}
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <b>Plaque NFC carrée — points de vente Maria Bag</b>
+  <button id="print">Imprimer / PDF</button>
+  <button id="svg">QR seul (SVG)</button>
+  <p>Format 100 × 100 mm + 3 mm de fond perdu (page 106 × 106 mm). Garder les textes à plus de 5 mm du bord.
+  Impression : « Enregistrer en PDF », marges « Aucune », échelle 100 %, cocher « Graphiques d'arrière-plan ».</p>
+</div>
+
+<section class="sheet"><div class="plaque">
+  <svg class="rings" id="rings" viewBox="0 0 200 200"></svg>
+  <svg class="nfc" viewBox="0 0 24 24" aria-label="NFC"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg>
+
+  <div class="logo"><img src="logo-white.png" alt="Maria Bag"></div>
+  <div class="slogan">VOTRE IDÉE. NOTRE SAVOIR-FAIRE.</div>
+
+  <div class="qrbox"><svg class="qr" id="qr" viewBox="0 0 100 100"></svg></div>
+
+  <div class="cta"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 5.5a9.5 9.5 0 0 1 0 13"/><path d="M14 2.5a14 14 0 0 1 0 19"/></svg>SCANNEZ OU APPROCHEZ</div>
+
+  <div class="icons">
+    <i><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></i>
+    <i><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></i>
+    <i><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 0 1-5.2 1.7 2.9 2.9 0 0 1 3.2-4.5V9.2a6.3 6.3 0 0 0-5.4 10.7 6.3 6.3 0 0 0 10.8-4.4V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1z"/></svg></i>
+    <i><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg></i>
+    <i><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i>
+  </div>
+</div></section>
+
+<script>
+  const URL_TARGET = 'https://code-qr-hanout.onrender.com/';
+
+  /* Concentric rings centred on the QR (same style as the NFC card) */
+  (function rings(svg, count, gap, start){
+    let g = `<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+      <radialGradient id="rs"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs>`;
+    for (let i=count-1;i>=0;i--){
+      const r = start + i*gap;
+      g += `<circle cx="100" cy="100" r="${r}" fill="url(#rs)"/>`;
+      g += `<circle cx="100" cy="100" r="${r}" fill="none" stroke="url(#rg)" stroke-width="${i%2? .3 : .5}"/>`;
+    }
+    svg.innerHTML = g;
+  })(document.getElementById('rings'), 10, 8.5, 31);
+
+  /* Custom QR: rounded modules + rounded eyes + original logo in the middle */
+  let LOGO_SRC = 'logo.png', LOGO_RATIO = 0.62;
+  function drawQR(svg){
+    const qr = qrcode(0, 'H'); qr.addData(URL_TARGET); qr.make();
+    const n = qr.getModuleCount(), q = 100 / n;
+    const isEye = (r,c) => (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);
+    const hole = Math.ceil(n*0.26) | 1, h0 = (n-hole)/2;
+    const inHole = (r,c) => r>=h0 && r<h0+hole && c>=h0 && c<h0+hole;
+    let out = '';
+    for (let r=0;r<n;r++) for (let c=0;c<n;c++){
+      if (!qr.isDark(r,c) || isEye(r,c) || inHole(r,c)) continue;
+      out += `<rect x="${c*q+q*.04}" y="${r*q+q*.04}" width="${q*.92}" height="${q*.92}" rx="${q*.32}"/>`;
+    }
+    const eye = (r,c) => { const x=c*q, y=r*q;
+      return `<rect x="${x+q*.5}" y="${y+q*.5}" width="${q*6}" height="${q*6}" rx="${q*1.8}" fill="none" stroke="#000" stroke-width="${q}"/>`+
+             `<rect x="${x+q*2}" y="${y+q*2}" width="${q*3}" height="${q*3}" rx="${q*.9}"/>`; };
+    out += eye(0,0) + eye(0,n-7) + eye(n-7,0);
+    const s = hole*q, o = h0*q, pad = q*.35;
+    out += `<rect x="${o-pad}" y="${o-pad}" width="${s+2*pad}" height="${s+2*pad}" rx="${q*1.4}" fill="#fff"/>`;
+    const lw = s*1.06, lh = lw*LOGO_RATIO;
+    out += `<image href="${LOGO_SRC}" x="${50-lw/2}" y="${50-lh/2}" width="${lw}" height="${lh}" preserveAspectRatio="xMidYMid meet"/>`;
+    svg.innerHTML = `<g fill="#000">${out}</g>`;
+  }
+  fetch('logo.png').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b);}))
+    .then(d=>new Promise(res=>{const im=new Image();im.onload=()=>{LOGO_SRC=d;LOGO_RATIO=im.naturalHeight/im.naturalWidth;res();};im.src=d;}))
+    .catch(()=>{}).finally(()=>drawQR(document.getElementById('qr')));
+
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('svg').onclick = () => {
+    const s = document.getElementById('qr').cloneNode(true);
+    s.setAttribute('xmlns','http://www.w3.org/2000/svg'); s.setAttribute('width','1000'); s.setAttribute('height','1000');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([s.outerHTML], {type:'image/svg+xml'}));
+    a.download = 'maria-bag-points-de-vente-qr.svg'; a.click();
+  };
+</script>
+</body>
+</html>
