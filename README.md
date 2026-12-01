@@ -1,7 +1,9 @@
 # Maria Bag — Plaque NFC / QR des points de vente
 
 - `index.html` : page blanche (écriture noire) ouverte par la plaque : Usine Maria Bag (Google Maps), Instagram, Facebook, TikTok, Telegram.
-- `plaque.html` : conception de la plaque carrée 100 × 100 mm (+ 3 mm de fond perdu) avec QR personnalisé → bouton « Imprimer / PDF ».
+- `plaque.html` : plaque carrée 100 × 100 mm (+ 3 mm de fond perdu) avec QR personnalisé.
+- `plaque-15x20.html` : même plaque au format 150 × 200 mm.
+- `pdf/` : PDF prêts à imprimer (boutons « Télécharger le PDF »).
 - `intro.mp4`, `logo.png`, `logo-white.png` : vidéo d'intro et logos.
 
 En ligne : https://code-qr-hanout.onrender.com (Render, Static Site, redéploiement automatique à chaque commit sur `main`).
